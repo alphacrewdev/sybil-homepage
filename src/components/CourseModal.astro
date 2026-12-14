@@ -5,14 +5,14 @@
 import CourseVignette from "./CourseVignette.astro";
 import type { Course, QuestionBank } from "../content/courses";
 import { enrollInquiryHref, productHref, productLabel, sdlStorefrontHref, storefrontLabel } from "../content/courses";
-import { instructors } from "../content/team";
+import { instructors, displayName } from "../content/team";
 
 interface Props {
   course: Course | QuestionBank;
 }
 const { course } = Astro.props;
 const isCourse = course.kind === "course";
-const taught = isCourse ? course.instructors.map((id) => instructors[id].name) : [];
+const taught = isCourse ? course.instructors.map((id) => displayName(instructors[id])) : [];
 ---
 
 <dialog class="cm" id={`cm-${course.slug}`} aria-labelledby={`cm-title-${course.slug}`}>
@@ -45,7 +45,7 @@ const taught = isCourse ? course.instructors.map((id) => instructors[id].name) :
 
       {isCourse && (
         <aside class="cm-side">
-          <h4 class="cm-h cm-h-first">Topics covered</h4>
+          <h4 class="cm-h cm-h-first">Course content</h4>
           <ul class="cm-topics">
             {course.topics.map((t) => <li>{t}</li>)}
           </ul>
@@ -201,7 +201,7 @@ const taught = isCourse ? course.instructors.map((id) => instructors[id].name) :
 
 
   .cm-topics { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
-  .cm-topics li { padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; line-height: 1.45; }
+  .cm-topics li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; line-height: 1.45; }
 
   .cm-actions {
     display: flex;

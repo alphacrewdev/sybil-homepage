@@ -4,9 +4,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import FeatureCards from "../../components/page/FeatureCards.astro";
 import PageHero from "../../components/page/PageHero.astro";
 import EnrollPanel from "../../components/page/EnrollPanel.astro";
-import Faq from "../../components/page/Faq.astro";
 import { courseList, productHref, type Course } from "../../content/courses";
-import { instructors, courseCredit } from "../../content/team";
+import { instructors, courseCredit, displayName } from "../../content/team";
 import { links, site } from "../../content/homepage";
 import { withBase } from "../../lib/base";
 import { existsSync } from "node:fs";
@@ -26,13 +25,7 @@ const hasPhoto = (p?: string) => !!p && existsSync(join(process.cwd(), "public",
 const experience = [
   { title: "Study on your schedule", body: "Short lessons and visual explanations help you work through the physics.", art: "schedule" },
   { title: "Check your understanding", body: "Lesson quizzes and answer explanations help you decide what to revisit.", art: "quiz" },
-  { title: "Continue where you stopped", body: "Resume videos and revisit completed lessons during your access period.", art: "resume" },
-];
-
-const faq = [
-  { q: "Does this include live teaching?", a: "Live teaching depends on your access arrangement. Check the enrollment details or contact us before purchasing." },
-  { q: "Does Sybil offer CME credit?", a: "Sybil does not currently offer CME credit." },
-  { q: "Can my program arrange access?", a: "Yes. Schedule a consult to discuss coursework and live teaching for your residency program." },
+  { title: "Access to an expert", body: "Email or message instructors with questions directly from the course.", art: "resume" },
 ];
 
 const description = `${course.summary} On-demand radiology physics education for residents.`;
@@ -84,9 +77,9 @@ const jsonLd = {
 
     <section class="sub-section" aria-labelledby="h-topics">
       <div class="topics-head">
-        <h2 class="section-title" id="h-topics">Topics covered</h2>
+        <h2 class="section-title" id="h-topics">Course content</h2>
         <p class="topics-meta">
-          <span class="tag-mono">{course.topics.length} topic areas</span>
+          <span class="tag-mono">{course.topics.length} modules</span>
           Lessons are short videos, typically 10–15 minutes each.
         </p>
       </div>
@@ -112,7 +105,7 @@ const jsonLd = {
           <div class="flex items-start gap-5">
             {hasPhoto(t.photo) && <img src={withBase(t.photo!)} alt={`Portrait of ${t.name}`} class="avatar" width="72" height="96" loading="lazy" />}
             <div>
-              <h3 class="h3">{t.name}</h3>
+              <h3 class="h3">{displayName(t)}</h3>
               <p class="body-muted">{courseCredit[t.id]}</p>
             </div>
           </div>
@@ -121,9 +114,6 @@ const jsonLd = {
       <a href={links.instructors} class="link-accent mt-8">Meet our instructors</a>
     </section>
 
-    <section class="sub-section">
-      <Faq heading="Access questions" items={faq} />
-    </section>
   </div>
 
 </BaseLayout>
@@ -141,16 +131,16 @@ const jsonLd = {
   .topics-meta { margin: 0; max-width: 22rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
   .topics-meta .tag-mono { display: block; margin-bottom: 0.35rem; color: var(--accent); text-transform: uppercase; }
 
-  .topics { list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; display: grid; gap: 1rem; }
+  .topics { list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; display: grid; gap: 0.6rem; }
   @media (min-width: 640px) { .topics { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .topics { grid-template-columns: repeat(3, 1fr); } }
 
   .topic {
     position: relative;
     display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-    padding: 1.4rem 1.4rem 1.6rem;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
     border: 1px solid var(--border);
     background: var(--surface);
     transition: border-color 0.2s ease;
@@ -168,7 +158,7 @@ const jsonLd = {
   .topic:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
   .topic:hover::before { width: calc(100% + 2px); }
   .topic-n { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); }
-  .topic-text { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; line-height: 1.45; color: var(--text); }
+  .topic-text { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1rem; line-height: 1.45; color: var(--text); }
 
   @media (prefers-reduced-motion: reduce) {
     .topic, .topic::before { transition: none; }

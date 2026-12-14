@@ -53,22 +53,20 @@ export const nav = {
   // No session on the static site, so one honest entry point: the My courses
   // page, which hands off to the platform's sign-in.
   account: { label: "My courses", href: links.myCourses },
-  primary: { label: "Browse courses", href: links.courses },
+  // Dec 9 meeting: the green nav button is Log in, not Browse courses.
+  primary: { label: "Log in", href: links.login },
 };
 
 export const hero = {
-  eyebrow: "For residents and residency programs",
-  // Recommended headline — Karen didn't love the earlier options and asked
-  // for a recommendation. Drawn from her own account of what Sybil solves.
-  headline: "Radiology physics, taught for radiologists.",
+  // Copy from the Dec 9 meeting with Amanda.
+  headline: "Imaging physics designed for radiology residents and residency programs.",
   sub:
-    "Understand complex concepts through clear visual lessons. Prepare for the physics on the ABR Core Exam at a pace that fits your training.",
+    "Learn complex concepts through clear visual lessons completed at your pace. Ideal preparation for the physics portion of the ABR Core exam.",
   primaryCta: { label: "Browse courses", href: links.courses },
   // Used only once a real sample video is set (see `sample.videoUrl`).
   secondaryCta: { label: "Watch a sample lesson", href: withBase("/#sample") },
-  // Until then the second button points at the differentiators section.
-  fallbackCta: { label: "Explore the learning approach", href: "#learning-approach" },
-  programLine: { text: "Running a residency program?", label: "Schedule a consult", href: links.consult },
+  // Until then the second button goes to the residency program page.
+  fallbackCta: { label: "For residency programs", href: links.programs },
 };
 
 export const outreach = {
@@ -103,27 +101,6 @@ export const scan = {
   ],
 };
 
-export const why = {
-  heading: "Physics, taught for how you’ll use it.",
-  items: [
-    {
-      icon: "lead",
-      title: "Taught for radiologists",
-      body: "Make sense of complex physics through visual explanations connected to your work in radiology.",
-    },
-    {
-      icon: "time",
-      title: "Built for residency schedules",
-      body: "Fit study between clinical responsibilities with 10–15 minute video lessons. Pick up where you left off.",
-    },
-    {
-      icon: "program",
-      title: "Simple for programs",
-      body: "Coordinate physics teaching around your program’s schedule, with flexible billing and a clear view of residents’ progress.",
-    },
-  ],
-};
-
 // Verbatim from the reviews shown on the current site's course pages.
 export const testimonials = [
   { text: "Fastest way to learn a modality out there.", author: "Resident, Geisinger", rating: 5 },
@@ -146,7 +123,7 @@ export const sample = {
 
 export const tools = {
   eyebrow: "From learning to review",
-  heading: "A study platform built around your coursework.",
+  heading: "A study platform built to prepare you for Core Physics.",
   intro: "Watch, practice, and track your progress in one place.",
   // Only features that are live on the platform (Nov 1, 2026 summary).
   items: [
@@ -157,47 +134,41 @@ export const tools = {
     },
     {
       kind: "bank",
-      title: "Core Physics Practice Questions",
-      body: "A separate question bank for focused review of the physics on the ABR Core Exam.",
+      title: "Core physics practice questions",
+      body: "A separate bank of over five hundred questions covering physics and RISC content.",
     },
     {
       kind: "resume",
       title: "Continue without losing your place",
-      body: "Resume where you stopped. Follow lessons in sequence, then revisit completed coursework during your access period.",
+      body: "Resume where you stopped. Follow lessons in sequence, then revisit completed coursework on demand.",
     },
     {
       kind: "resources",
       title: "Keep course resources close",
-      body: "Download your course’s supporting files for study and review.",
-    },
-    {
-      kind: "live",
-      title: "Learn through live review",
-      body: "Learn through scheduled sessions and class recordings. Check which live sessions your access includes.",
+      body: "Download lesson transcripts and available flashcards for study and review.",
     },
     {
       kind: "progress",
       title: "See where support is needed",
       body: "Review residents’ progress, quiz scores, and attendance to guide follow-up, with reports available to export.",
     },
+    {
+      kind: "live",
+      title: "Learn through live review",
+      body: "Group board review sessions available upon request.",
+    },
   ],
   programLine: "Bring Sybil to your residency program.",
   programCta: { label: "Schedule a consult", href: links.consult },
 };
 
-export const path = {
-  heading: "A learning path that fits your training.",
-  body:
-    "Residents begin coursework at different times. Explore courses by subject, with on-demand study to support your learning throughout residency.",
-  subjects: ["Radiography", "Mammography", "Fluoroscopy", "CT", "Nuclear Medicine", "Radiation Biology", "Ultrasound", "MRI"],
-};
-
 export const courses = {
-  heading: "Find the subject you need to understand next.",
+  heading: "Courses",
   intro:
     "Explore eight radiology physics courses, a dedicated Core Exam physics question bank, or the complete course bundle.",
   cta: { label: "Browse all courses", href: links.courses },
   bundle: {
+    tag: "Bundle and save",
     title: "Radiology Physics Course Bundle",
     body:
       "All eight radiology physics courses plus Core Physics Practice Questions, together in one bundle.",
@@ -211,28 +182,16 @@ export const ways = {
     {
       title: "For individual residents",
       body:
-        "Strengthen your physics understanding at your own pace. Choose a subject or the full bundle, with practice for the physics on the Core Exam.",
+        "Choose specific courses or the physics course bundle to gain access to all eight courses and the practice questions.",
       cta: { label: "Browse courses", href: links.courses },
     },
     {
       title: "For residency programs",
       body:
-        "Give residents a structured physics learning path with on-demand courses and live teaching. Track progress and coordinate schedules and billing around your program.",
+        "Design a structured physics curriculum with on-demand courses and live teaching, access to real-time resident progress reports, customizable scheduling and billing to suit your program’s needs.",
       cta: { label: "Schedule a consult", href: links.consult },
     },
   ],
-};
-
-export const team = {
-  eyebrow: "Meet the teaching team",
-  heading: "Led by Karen Brown",
-  bio:
-    "Medical physicist, founder, and lead instructor Karen Brown works alongside fellow instructors to teach physics for radiology training and Core Exam preparation.",
-  credentials: ["Diagnostic Imaging Physicist", "ABR and ABHP certified", "Founder and Lead Instructor"],
-  // Headshot lives in public/images/team/; the placeholder shows if it's missing.
-  photo: "/images/team/karen-brown.jpg",
-  photoAlt: "Portrait of Karen Brown",
-  link: { label: "Meet our instructors", href: links.instructors },
 };
 
 export const closing = {
@@ -247,7 +206,7 @@ export const footer = {
   // Used by the Contact Support page.
   contactEmail: "contact@sybildigitallearning.com",
   blurb:
-    "Radiology physics education and board review for residents and residency programs. On-demand courses, practice questions, and live teaching led by medical physicist Karen Brown.",
+    "Radiology physics education and board review for residents and residency programs. On-demand courses, practice questions, and live teaching led by medical physicists.",
   columns: [
     {
       title: "Learn",

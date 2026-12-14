@@ -3,28 +3,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import TrustBar from "../components/TrustBar.astro";
 import BehindImage from "../components/BehindImage.astro";
-import Differentiators from "../components/Differentiators.astro";
 import Testimonials from "../components/Testimonials.astro";
 import SampleLesson from "../components/SampleLesson.astro";
 import StudyTools from "../components/StudyTools.astro";
-import ModalityPath from "../components/ModalityPath.astro";
 import CourseCatalog from "../components/CourseCatalog.astro";
 import AudienceSplit from "../components/AudienceSplit.astro";
-import InstructorBio from "../components/InstructorBio.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 ---
 
-<BaseLayout title="Radiology physics, taught for radiologists" promo={false}>
+<!-- Order from the Dec 9 meeting: reviews right after the hero, the partner
+     logos lower down, and the long "Behind the image" scroll near the end so
+     visitors reach the courses without scrolling through it. -->
+<BaseLayout title="Imaging physics for radiology residents" promo={false}>
   <Hero />
-  <TrustBar />
-  <BehindImage />
-  <Differentiators />
   <Testimonials />
   <SampleLesson />
   <StudyTools />
-  <ModalityPath />
   <CourseCatalog />
   <AudienceSplit />
-  <InstructorBio />
+  <TrustBar />
+  <BehindImage />
   <ClosingCta />
 </BaseLayout>

@@ -5,7 +5,7 @@
 import { hero, sample } from "../content/homepage";
 import { withBase } from "../lib/base";
 
-// No sample video yet: point the second button at the learning approach.
+// No sample video yet: the second button goes to the residency program page.
 const second = sample.videoUrl ? hero.secondaryCta : hero.fallbackCta;
 const media = (f: string) => withBase(`/media/${f}`);
 ---
@@ -32,7 +32,6 @@ const media = (f: string) => withBase(`/media/${f}`);
 
   <div class="wrap hero-content">
     <div class="max-w-xl">
-      <span class="eyebrow">{hero.eyebrow}</span>
       <h1 class="text-4xl font-semibold leading-[1.08] tracking-tight md:text-[3.4rem]">
         {hero.headline}
       </h1>
@@ -43,9 +42,6 @@ const media = (f: string) => withBase(`/media/${f}`);
         <a href={hero.primaryCta.href} class="btn btn-primary">{hero.primaryCta.label}</a>
         <a href={second.href} class="btn btn-ghost hero-ghost">{second.label}</a>
       </div>
-      <p class="mt-5 text-sm text-[var(--text-muted)]">
-        {hero.programLine.text} <a href={hero.programLine.href} class="link-accent text-sm">{hero.programLine.label}</a>
-      </p>
     </div>
   </div>
 </section>

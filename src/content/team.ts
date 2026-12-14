@@ -1,11 +1,22 @@
-// Instructors, as credited on the About page and course pages. Short bios
-// avoid depending on current employer titles, which still need confirming.
-// Add instructors only from approved names and bios.
+// Instructors, as credited on the About page and course pages.
+//
+// Dec 9 meeting: every time an instructor or co-author is named, show their
+// credentials with the name. Use `displayName` (name + credentials) wherever
+// a person is credited, never the bare `name`.
+//
+// Credentials come from the certifications stated on the current site's
+// course pages (sybildigitallearning.com): Karen Brown is certified in
+// Radiological Physics by the ABR (DABR) and in Health Physics by the ABHP
+// (CHP); Sam Einstein is certified in Diagnostic Medical Physics by the ABR
+// (DABR) and as an MR Safety Expert by the ABMRS (MRSE), and holds a PhD.
+// Add instructors only from approved names, bios and credentials.
 import type { InstructorId } from "./courses";
 
 export type Instructor = {
   id: InstructorId;
   name: string;
+  // Post-nominal letters, in the order they should appear after the name.
+  credentials: string[];
   role: string;
   bio: string;
   photo?: string;
@@ -15,21 +26,27 @@ export const instructors: Record<InstructorId, Instructor> = {
   "karen-brown": {
     id: "karen-brown",
     name: "Karen Brown",
+    // TODO(karen): add her degree (e.g. MS) if she wants it shown before DABR.
+    credentials: ["DABR", "CHP"],
     role: "Founder and Lead Instructor",
-    bio: "Karen Brown is a medical physicist and the founder of Sybil Digital Learning. She leads Sybil’s teaching alongside fellow instructors, with a focus on physics relevant to radiologists and Core Exam preparation.",
+    bio: "Karen Brown is a diagnostic imaging physicist and the founder of Sybil Digital Learning. She is certified in Radiological Physics by the American Board of Radiology (ABR) and in Health Physics by the American Board of Health Physics (ABHP), and leads Sybil’s teaching with a focus on physics relevant to radiologists and Core Exam preparation.",
     photo: "/images/team/karen-brown.jpg",
   },
   "sam-einstein": {
     id: "sam-einstein",
     name: "Sam Einstein",
-    role: "Basic MRI Physics Instructor",
-    // TODO(karen): confirm current title and full credentials before expanding.
-    bio: "Sam Einstein contributes to Basic MRI Physics, bringing expertise in diagnostic medical physics and MR safety.",
+    credentials: ["PhD", "DABR", "MRSE"],
+    role: "Basic MRI Physics Co-author",
+    bio: "Dr. Einstein is an Assistant Professor of Radiology at Penn State College of Medicine in Hershey, Pennsylvania. He is certified in Diagnostic Medical Physics by the American Board of Radiology and as an MR Safety Expert by the American Board of MR Safety.",
   },
 };
 
+/** "Karen Brown, DABR, CHP": the name as it should appear wherever someone is credited. */
+export const displayName = (i: Pick<Instructor, "name" | "credentials">) =>
+  [i.name, ...i.credentials].join(", ");
+
 // One-line credit used on course pages.
 export const courseCredit: Record<InstructorId, string> = {
-  "karen-brown": "Medical physicist, founder, and lead instructor of Sybil Digital Learning.",
-  "sam-einstein": "Contributes to Basic MRI Physics, bringing expertise in diagnostic medical physics and MR safety.",
+  "karen-brown": "Diagnostic imaging physicist, certified by the ABR and the ABHP. Founder and lead instructor of Sybil Digital Learning.",
+  "sam-einstein": "Assistant Professor of Radiology, Penn State College of Medicine. Certified in Diagnostic Medical Physics (ABR) and as an MR Safety Expert (ABMRS).",
 };

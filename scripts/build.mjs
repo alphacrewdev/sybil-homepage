@@ -7,7 +7,7 @@
 // The production build is what Firebase Hosting deploys (firebase.json predeploy). After building, the output is
 // scanned so a production build can never ship a staging host or id, and a staging build never a production one.
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const target = process.argv[2];
@@ -23,6 +23,9 @@ if (target === "production") delete env.GITHUB_ACTIONS;
 // One command string (no user input in it): Windows needs a shell to run npx.
 const build = spawnSync("npx astro build", { stdio: "inherit", env, shell: true });
 if (build.status !== 0) process.exit(build.status ?? 1);
+
+// public/before-dec-9/ is an archived staging copy of the site, kept for review on GitHub Pages only.
+if (target === "production") rmSync(join("dist", "before-dec-9"), { recursive: true, force: true });
 
 // Same lists as src/config/environments.ts (PRODUCTION_ONLY / STAGING_ONLY); environments.test.ts keeps the config honest.
 const forbidden =

@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/page/PageHero.astro";
 import BracketFrame from "../components/BracketFrame.astro";
-import { instructors } from "../content/team";
+import { instructors, displayName } from "../content/team";
 import { courseList, productHref } from "../content/courses";
 import { links, outreach } from "../content/homepage";
 import { withBase } from "../lib/base";
@@ -110,7 +110,7 @@ const paths = [
         )}
         <div class="min-w-0">
           <p class="tag-mono role">{karen.role}</p>
-          <h3 class="lead-name">{karen.name}</h3>
+          <h3 class="lead-name">{displayName(karen)}</h3>
           <p class="lead-bio">{karen.bio}</p>
           <p class="taught-label">Teaches</p>
           <ul class="chips" role="list">
@@ -125,7 +125,7 @@ const paths = [
           : <span class="monogram" aria-hidden="true">{sam.name.split(" ").map((w) => w[0]).join("")}</span>}
         <div class="min-w-0">
           <p class="tag-mono role">{sam.role}</p>
-          <h3 class="h3 text-xl">{sam.name}</h3>
+          <h3 class="h3 text-xl">{displayName(sam)}</h3>
           <p class="body-muted">{sam.bio}</p>
           <ul class="chips mt-4" role="list">
             {taughtBy(sam.id).map((c) => <li><a href={productHref(c)}>{c.title}</a></li>)}
@@ -179,7 +179,7 @@ const paths = [
     left: 0.5rem;
     bottom: 0.5rem;
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.8rem;
     letter-spacing: 0.04em;
     padding: 0.2rem 0.45rem;
     color: #ffffff;
@@ -209,7 +209,7 @@ const paths = [
   .lead-photo img { display: block; width: 240px; height: 300px; object-fit: cover; }
   .lead-name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.02em; line-height: 1.15; }
   .lead-bio { margin: 1rem 0 0; max-width: 38rem; font-size: 1.05rem; line-height: 1.65; color: var(--text-muted); }
-  .taught-label { margin: 1.6rem 0 0.6rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .taught-label { margin: 1.6rem 0 0.6rem; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 
   .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
   .chips a {
@@ -271,7 +271,7 @@ const paths = [
   .path-title { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.3; letter-spacing: -0.01em; }
   .path-body { color: var(--text-muted); line-height: 1.6; }
   .path-points { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .path-points span { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.25rem 0.55rem; border: 1px solid var(--border); color: var(--text); }
+  .path-points span { font-family: var(--font-mono); font-size: 0.85rem; padding: 0.25rem 0.55rem; border: 1px solid var(--border); color: var(--text); }
   .path-cta { margin-top: auto; padding-top: 0.4rem; font-weight: 500; color: var(--accent); }
 
   @media (prefers-reduced-motion: reduce) {

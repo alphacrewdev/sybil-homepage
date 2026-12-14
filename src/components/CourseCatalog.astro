@@ -52,7 +52,7 @@ const ordered = [...courseList, questionBank];
   <div class="bundle rv mt-10">
     <img src={withBase("/brand/sybil-mark-white.png")} alt="" class="bundle-mark" aria-hidden="true" />
     <div class="bundle-text">
-      <span class="tag-mono bundle-tag">BUNDLE</span>
+      <span class="tag-mono bundle-tag">{courses.bundle.tag.toUpperCase()}</span>
       <h3 class="bundle-title">{courses.bundle.title}</h3>
       <p class="bundle-body">{courses.bundle.body}</p>
     </div>

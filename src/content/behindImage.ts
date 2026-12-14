@@ -12,12 +12,12 @@ export const behindImage = {
     {
       kicker: "Physics in context",
       headline: "Understand the physics you need as a radiologist.",
-      body: "Visual explanations connect complex physics to your work in radiology.",
+      body: "Visual explanations connect complex physics concepts to clinical practice.",
     },
     {
       kicker: "Built around residency",
       headline: "Build understanding one focused lesson at a time.",
-      body: "Short videos, lesson quizzes, and dedicated practice questions fit study around residency.",
+      body: "Short videos, lesson quizzes, and dedicated practice questions.",
     },
   ],
 
