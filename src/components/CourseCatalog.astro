@@ -1,5 +1,4 @@
 ---
-import CourseVignette from "./CourseVignette.astro";
 import CourseModal from "./CourseModal.astro";
 import CourseRating from "./CourseRating.astro";
 import { courses } from "../content/homepage";
@@ -22,10 +21,10 @@ const ordered = [...courseList, questionBank];
         <span class="bf-corner" aria-hidden="true"></span>
         <span class="bf-corner" aria-hidden="true"></span>
         <div class="relative flex h-full flex-col bg-[var(--surface)]">
-          <div class:list={["media", course.kind === "course" && "has-photo"]}>
+          <div class:list={["media has-photo", course.kind === "bank" && "bank-img"]}>
             {course.kind === "course"
               ? <img src={course.image} alt="" loading="lazy" width="438" height="304" />
-              : <CourseVignette kind="board-review" light />}
+              : <img src={course.image} alt="" loading="lazy" width="304" height="304" />}
             <span class="tag-mono media-tag">{productLabel[course.kind].toUpperCase()}</span>
           </div>
           <div class="flex flex-1 flex-col justify-between p-6">
@@ -99,9 +98,10 @@ const ordered = [...courseList, questionBank];
   .course:hover .media img { transform: scale(1.08); filter: saturate(1) contrast(1.05); }
   .course:hover .media.has-photo::after { opacity: 0.7; }
 
+  /* The question bank's square quiz slide: crop to the radiograph, keeping the arrow in view. */
+  .media.bank-img img, .course:hover .media.bank-img img { object-position: 50% 85%; filter: none; }
+
   .media-tag { position: absolute; top: 0.75rem; left: 0.85rem; z-index: 1; color: #e6eef3; }
-  .media:not(.has-photo) .media-tag { color: var(--text-muted); }
-  :root.dark .media:not(.has-photo) .media-tag { color: #e6eef3; }
 
   .open-btn { background: none; padding: 0 0 1px; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 500; }
 

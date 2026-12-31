@@ -13,7 +13,8 @@ interface Props {
   delay?: number;
 }
 const { product, delay = 0 } = Astro.props;
-const image = product.kind === "course" ? product.image : undefined;
+const image = product.kind === "bundle" ? undefined : product.image;
+const isBank = product.kind === "bank";
 const storefront = sdlStorefrontHref(product);
 const href = productHref(product);
 ---
@@ -22,7 +23,7 @@ const href = productHref(product);
   <span class="bf-corner" aria-hidden="true"></span>
   <span class="bf-corner" aria-hidden="true"></span>
   <div class="relative flex h-full flex-col bg-[var(--surface)]">
-    <a href={href} class:list={["pmedia", image && "has-photo"]} tabindex="-1" aria-hidden="true">
+    <a href={href} class:list={["pmedia", image && "has-photo", isBank && "bank-img"]} tabindex="-1" aria-hidden="true">
       {image ? <img src={image} alt="" loading="lazy" width="438" height="304" /> : <CourseVignette kind="board-review" light />}
       <span class="tag-mono pmedia-tag">{productLabel[product.kind].toUpperCase()}</span>
     </a>
@@ -59,6 +60,8 @@ const href = productHref(product);
     pointer-events: none;
     background: linear-gradient(to bottom, rgba(2, 43, 98, 0.35), transparent 45%), linear-gradient(to top, rgba(3, 20, 43, 0.55), transparent 55%);
   }
+  /* The question bank's square quiz slide: crop to the radiograph, keeping the arrow in view. */
+  .pmedia.bank-img img { object-position: 50% 85%; filter: none; }
   .pmedia-tag { position: absolute; top: 0.75rem; left: 0.85rem; z-index: 1; color: #e6eef3; }
   .pmedia:not(.has-photo) .pmedia-tag { color: var(--text-muted); }
   :root.dark .pmedia:not(.has-photo) .pmedia-tag { color: #e6eef3; }
