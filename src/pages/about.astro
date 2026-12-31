@@ -13,7 +13,7 @@ const hasPhoto = (p?: string) => !!p && existsSync(join(process.cwd(), "public",
 const taughtBy = (id: string) => courseList.filter((c) => c.instructors.includes(id as never));
 
 const karen = instructors["karen-brown"];
-const sam = instructors["sam-einstein"];
+const coAuthors = [instructors["sam-einstein"], instructors["gino-sartori"]];
 
 const mosaic = ["ct-physics", "mri-basic-physics", "nuclear-medicine", "ultrasound-physics"]
   .map((slug) => courseList.find((c) => c.slug === slug)!)
@@ -119,19 +119,21 @@ const paths = [
         </div>
       </article>
 
-      <article class="member mt-6">
-        {hasPhoto(sam.photo)
-          ? <img src={withBase(sam.photo!)} alt={`Portrait of ${sam.name}`} class="member-photo" width="88" height="110" loading="lazy" />
-          : <span class="monogram" aria-hidden="true">{sam.name.split(" ").map((w) => w[0]).join("")}</span>}
-        <div class="min-w-0">
-          <p class="tag-mono role">{sam.role}</p>
-          <h3 class="h3 text-xl">{displayName(sam)}</h3>
-          <p class="body-muted">{sam.bio}</p>
-          <ul class="chips mt-4" role="list">
-            {taughtBy(sam.id).map((c) => <li><a href={productHref(c)}>{c.title}</a></li>)}
-          </ul>
-        </div>
-      </article>
+      {coAuthors.map((m) => (
+        <article class="member mt-6">
+          {hasPhoto(m.photo)
+            ? <img src={withBase(m.photo!)} alt={`Portrait of ${m.name}`} class="member-photo" width="88" height="110" loading="lazy" />
+            : <span class="monogram" aria-hidden="true">{m.name.split(" ").map((w) => w[0]).join("")}</span>}
+          <div class="min-w-0">
+            <p class="tag-mono role">{m.role}</p>
+            <h3 class="h3 text-xl">{displayName(m)}</h3>
+            {m.bio && <p class="body-muted">{m.bio}</p>}
+            <ul class="chips mt-4" role="list">
+              {taughtBy(m.id).map((c) => <li><a href={productHref(c)}>{c.title}</a></li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
     </section>
 
     <section class="sub-section" aria-labelledby="h-outreach">

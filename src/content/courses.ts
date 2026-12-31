@@ -12,7 +12,7 @@ import { withBase } from "../lib/base";
 import { site } from "./homepage";
 import { siteEnv } from "../config/site-env";
 
-export type InstructorId = "karen-brown" | "sam-einstein";
+export type InstructorId = "karen-brown" | "sam-einstein" | "gino-sartori";
 
 export type Enrollment =
   | { mode: "inquiry" }
@@ -36,7 +36,8 @@ export type Course = ProductBase & {
   instructors: InstructorId[];
 };
 
-export type QuestionBank = ProductBase & { kind: "bank" };
+// `image` is a square quiz slide; cards crop it to the radiograph (`.bank-img`).
+export type QuestionBank = ProductBase & { kind: "bank"; image: string };
 export type Bundle = ProductBase & { kind: "bundle" };
 export type Product = Course | QuestionBank | Bundle;
 
@@ -212,7 +213,7 @@ export const courseList: Course[] = [
       "PET CT Artifacts",
       "Quantitative PET",
     ],
-    instructors: ["karen-brown"],
+    instructors: ["karen-brown", "gino-sartori"],
     enrollment: inquiry,
   },
   {
@@ -318,6 +319,7 @@ export const questionBank: QuestionBank = {
   title: "Core Physics Practice Questions",
   summary: "A dedicated question bank for focused review of the physics on the ABR Core Exam.",
   hero: "Focus your review on the physics tested on the ABR Core Exam with a dedicated question bank, separate from the quizzes within Sybil’s courses.",
+  image: withBase("/images/courses/core-physics-practice-questions.jpg"),
   sourceUrl: "https://sybildigitallearning.com/",
   enrollment: inquiry,
 };

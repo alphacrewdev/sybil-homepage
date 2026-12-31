@@ -50,9 +50,6 @@ export const nav = {
     { label: "About", href: links.about },
     { label: "Contact", href: links.contact },
   ],
-  // No session on the static site, so one honest entry point: the My courses
-  // page, which hands off to the platform's sign-in.
-  account: { label: "My courses", href: links.myCourses },
   // Dec 9 meeting: the green nav button is Log in, not Browse courses.
   primary: { label: "Log in", href: links.login },
 };
@@ -148,9 +145,9 @@ export const tools = {
       body: "Download lesson transcripts and available flashcards for study and review.",
     },
     {
-      kind: "progress",
-      title: "See where support is needed",
-      body: "Review residents’ progress, quiz scores, and attendance to guide follow-up, with reports available to export.",
+      kind: "artifacts",
+      title: "Clinical artifacts",
+      body: "Examine clinical artifacts, causes, and mitigation techniques for each imaging modality.",
     },
     {
       kind: "live",

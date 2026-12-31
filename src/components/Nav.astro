@@ -19,7 +19,6 @@ const isActive = (href: string) => path === href || path === `${href}/`;
       {nav.links.map((item) => (
         <a href={item.href} class:list={["link", isActive(item.href) && "current"]}>{item.label}</a>
       ))}
-      <a href={nav.account.href} class="link acct">{nav.account.label}</a>
     </nav>
 
     <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle dark mode">
@@ -47,7 +46,6 @@ const isActive = (href: string) => path === href || path === `${href}/`;
     {nav.links.map((item) => (
       <a href={item.href} class="sheet-row">{item.label}</a>
     ))}
-    <a href={nav.account.href} class="sheet-row">{nav.account.label}</a>
     <a href={nav.primary.href} class="sheet-row sheet-cta">{nav.primary.label}</a>
   </div>
 </header>
@@ -109,7 +107,6 @@ const isActive = (href: string) => path === href || path === `${href}/`;
 
   .link:hover { color: var(--accent); }
   .link.current { color: var(--text); }
-  .acct { color: var(--text); }
 
   .icon-btn {
     display: grid;
